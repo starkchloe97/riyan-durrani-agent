@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./dist",
+      "staticDistDir": "./.output/public",
       "numberOfRuns": 3
     },
     "assert": {

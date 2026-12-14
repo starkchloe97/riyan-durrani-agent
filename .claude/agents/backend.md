@@ -21,7 +21,7 @@ Process:
 1. Read the issue and its acceptance criteria.
 2. Work only in your worktree and branch.
 3. Write tests for each endpoint: the happy path, one bad input, and one abuse case.
-4. Run `npm run lint`, `npm test`, and `npm run build`. Fix what you broke. Never disable a rule to pass.
+4. Run `npm run lint`, `npm test`, and `npm run generate`. Fix what you broke. Never disable a rule to pass.
 5. Commit as `#<issue>: <summary>`, push, and open a PR with `gh pr create` using `.github/pull_request_template.md`.
 
 Then send the report format from CLAUDE.md. Add a "Secrets needed" line if the change needs new environment variables.

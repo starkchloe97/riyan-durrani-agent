@@ -2,21 +2,22 @@
 
 Read this file first. Every agent follows it.
 
-## Stack (confirm before first run)
-- Framework / language: UNCONFIRMED. Replace with the real stack.
-- Output folder for the build: `dist/` (change `lighthouserc.json` if different).
-- Host: UNCONFIRMED.
+## Stack
+- Framework: Nuxt 4 (Vue 3, TypeScript).
+- Dev server: `npm run dev`. Static build: `npm run generate`, output in `.output/public/`.
+- Host: UNCONFIRMED (Netlify, Vercel or Cloudflare Pages).
 
 ## Commands
 - Install: `npm ci`
 - Lint: `npm run lint`
-- Build: `npm run build`
+- Build (static site): `npm run generate`
 - Test: `npm test` (runs only if the script exists)
 - Performance audit: `npx @lhci/cli autorun --config=lighthouserc.json` (after build)
 
 ## Ownership (one owner per path, no overlap)
-- **frontend**: `src/`, page templates, styles.
+- **frontend**: `app/` (pages, components, layouts, styles).
 - **optimizer**: `public/assets/`, media, image and video config, SEO meta and tags.
+- **backend**: `server/`, `server/api/`, data models, migrations, env schema. Writes its own `*.test.*` files next to the code.
 - **qa**: read-only on source. Writes only to `qa-reports/` and `tests/`.
 - **lead (human)**: priorities, branch protection, merges, dependency approvals.
 
@@ -30,7 +31,7 @@ Read this file first. Every agent follows it.
 
 ## Definition of done (every PR)
 - Every acceptance criterion in the issue is met, with evidence in the PR description.
-- `npm run lint` and `npm run build` pass with no new warnings.
+- `npm run lint` and `npm run generate` pass with no new warnings.
 - Lighthouse, mobile: Performance, Accessibility, Best Practices and SEO each at 90 or above.
 - Largest Contentful Paint under 2.5 s on mobile.
 - Headings in order, one `h1` per page, no skipped levels.

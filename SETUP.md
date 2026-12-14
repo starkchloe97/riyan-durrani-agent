@@ -35,6 +35,12 @@ Use the task template. Starter backlog, based on the live page:
 
 Order matters: 1 to 4 first (they touch different files), then 5 to 7 in parallel, then 8.
 
+Optional backend issue, only if you want a contact form:
+
+| 9 | backend | Contact form endpoint | Validates input, honeypot field, rate limit per IP, no personal data in logs, tests for happy path, bad input and abuse |
+
+Run it with: `scripts/new-task.sh 9 contact-form`, then ask Claude to use the backend agent for issue #9.
+
 ## 5. Run one issue end to end
 ```bash
 scripts/new-task.sh 1 work-menu
@@ -58,6 +64,6 @@ Each issue gets its own worktree, so you can open one terminal per issue. Two ag
 
 ## Known limits
 - Subagents are defined by the files in `.claude/agents/`. Edit those to change the team's behavior.
-- The `frontend` and `optimizer` agents can run commands, so review their diffs before merging. QA is read-only on source, but its shell can still write files. Keep QA's Bash commands to checks.
+- The `frontend`, `optimizer` and `backend` agents can run commands, so review their diffs before merging. QA is read-only on source, but its shell can still write files. Keep QA's Bash commands to checks.
 - Lighthouse is a sample, not a guarantee. Check real-device speed too.
-- The stack in CLAUDE.md is a guess until you confirm it. Commands in the workflow and Lighthouse config assume an npm project that builds to `dist/`.
+- The stack in CLAUDE.md is a guess until you confirm it. Commands in the workflow and Lighthouse config assume a Nuxt project that generates a static site to `.output/public/`.
